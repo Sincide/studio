@@ -7,7 +7,6 @@ import {
   SidebarInset,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { UserNav } from '@/components/auth/user-nav';
 import { Logo } from '@/components/icons/logo';
 import { ProfileList } from './profile-list';
 import { StatusPanel } from './status-panel';
@@ -157,7 +156,6 @@ export function VpnDashboard() {
               <Logo className="hidden h-6 w-6 text-primary md:block" />
               <h1 className="text-xl font-bold">VPN Commander</h1>
             </div>
-            <UserNav />
           </header>
           <main className="flex-1 p-4 md:p-6">
             <StatusPanel
