@@ -1,0 +1,73 @@
+import type { VpnProfile, VpnConnection } from './types';
+
+export const mockProfiles: VpnProfile[] = [
+  {
+    id: '1',
+    name: 'Work VPN',
+    type: 'openfortivpn',
+    host: 'vpn.work.com',
+    port: 443,
+    username: 'john.doe',
+    passwordFilePath: '/home/user/.keys/work_pass',
+    interfaceName: 'ppp0',
+    extraArgs: '--no-dns',
+    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 5,
+  },
+  {
+    id: '2',
+    name: 'Personal Project',
+    type: 'openvpn',
+    host: 'vpn.personal.dev',
+    port: 1194,
+    username: 'admin',
+    passwordFilePath: '',
+    configFilePath: '/home/user/vpn/personal.ovpn',
+    authFilePath: '/home/user/vpn/personal.auth',
+    interfaceName: 'tun0',
+    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 2,
+  },
+  {
+    id: '3',
+    name: 'Backup Server',
+    type: 'openfortivpn',
+    host: 'backup.internal',
+    port: 8443,
+    username: 'backup_user',
+    passwordFilePath: '/root/keys/backup.pass',
+    interfaceName: 'ppp1',
+    createdAt: Date.now(),
+  },
+];
+
+export const mockConnections: Record<string, VpnConnection> = {
+  '1': {
+    profileId: '1',
+    status: 'disconnected',
+    rxTotal: 0,
+    txTotal: 0,
+    rxRate: 0,
+    txRate: 0,
+    duration: 0,
+    logs: ['Ready to connect.'],
+  },
+  '2': {
+    profileId: '2',
+    status: 'disconnected',
+    rxTotal: 0,
+    txTotal: 0,
+    rxRate: 0,
+    txRate: 0,
+    duration: 0,
+    logs: ['Ready to connect.'],
+  },
+  '3': {
+    profileId: '3',
+    status: 'disconnected',
+    rxTotal: 0,
+    txTotal: 0,
+    rxRate: 0,
+    txRate: 0,
+    duration: 0,
+    logs: ['Ready to connect.'],
+  },
+};
